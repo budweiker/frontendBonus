@@ -1,0 +1,126 @@
+/* Estilos generales para el sitio web */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Roboto, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 0;
+    /*background: url('image/clipboard.jpg') no-repeat center center/cover;*/
+    background-image: url('image/clipboard.jpg');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center -270px;
+}
+
+/*container*/
+
+.container{
+    width: 700px;
+    min-height: 100px;
+    background-color: white;
+    padding: 40px;
+    border: 5px solid black;
+    border-radius: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: center;
+}
+
+/*headline*/
+
+h1 {
+    font-size: 50px;
+    font-weight: bold;
+
+}
+
+/*input*/
+
+input{
+    width: 80%;
+    height: 50px;
+    font-size: 25px;
+    margin: 20px;
+    padding: 10px;
+    border: 4px solid rgb(77, 75, 75);
+    border-radius: 10px;
+}
+
+/*button*/
+
+button {
+    width: 80px;
+    height: 60px;
+    padding: 10px;
+    color: white;
+    background-color: rgb(0, 0, 95);
+    font-size: 22px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    user-select: none;
+}
+
+/*tasks*/
+
+#tasks_list{
+    width: 80%;
+    margin-top: 20px;
+}
+
+.task{
+    width: 100%;
+    min-height: 70px;
+    font-size: 25px;
+    padding: 10px;
+    margin-top: 10px;
+    color: white;
+    background-color: rgb(2, 2, 85);
+    border: 2px solid black;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+}
+
+/*task completed*/
+
+.task.completed{
+text-decoration: line-through;
+background-color: black;
+border: none;
+}
+
+.task p {
+    max-width: 350px;
+}
+
+/* Icons*/
+i {
+    margin: 5px;
+    padding: 10px;
+    cursor: pointer;
+}
+
+.icon-completed {
+    color: greenyellow;
+}
+
+.icon-delete {
+    color: white;
+}
+
+.icon-completed:hover,
+.icon-delete:hover{
+    background-color: grey;
+}
