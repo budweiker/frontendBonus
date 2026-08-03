@@ -28,14 +28,19 @@ function addTask(){
         deleteIcon.classList.add('bi','bi-trash3-fill','icono-eliminar');
         deleteIcon.addEventListener('click', deleteTask);
 
-        icons.append(complete, deleteIcon);
+        let editIcon = document.createElement('i');
+        editIcon.classList.add('bi','bi-pencil-fill','icono-editar');
+        editIcon.addEventListener('click', editTask);
+
+        icons.append(complete, editIcon, deleteIcon);
 
         //Agregar tarea a la lista
         listaDeTarea.appendChild(newTask);
+
         input.value = ''; // Limpiar el valor del input después de agregar la tarea
-    } else {
+        } else {
         alert('Por favor ingrese una tarea');
-    }
+        }
 }
 
 function completeTask(e){
@@ -48,4 +53,20 @@ function deleteTask(e){
     task.remove();
 }
 
+function editTask(e){
+    let task = e.target.parentNode.parentNode; // Obtener el elemento padre de los iconos (la tarea)
+    let texto = task.querySelector('p'); // Obtener el elemento <p> que contiene el texto de la tarea
+    let nuevoTexto = prompt('Editar tarea:', texto.innerText); // Mostrar un prompt para editar la tarea
+
+    if (nuevoTexto !== null && nuevoTexto.trim() !== '') {
+        texto.innerText = nuevoTexto; // Actualizar el texto de la tarea si se ingresó un valor válido
+    }
+}
+
 boton.addEventListener('click', addTask);
+
+input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+        addTask();
+    }
+});
